@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hidayet Furkan Birel</title>
+<meta name="description" content="Unity game developer and console porting lead. 16 console titles on PlayStation, Xbox and Nintendo Switch.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+/* Direction: a port submission sheet. Square corners, 1px rules, mono labels and data,
+   one accent that only marks "shipped on this platform" and the single primary action. */
+:root {
+  color-scheme: light;
+  --ground: #f1f0eb;
+  --panel: #e8e6df;
+  --ink: #15171c;
+  --muted: #5a5f6a;
+  --line: #bfbdb4;
+  --accent: #b87508;
+  --on-accent: #15171c;
+  --mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --sans: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --ground: #0f1115;
+    --panel: #171a21;
+    --ink: #eceef2;
+    --muted: #a0a7b4;
+    --line: #2f3440;
+    --accent: #f2b441;
+    --on-accent: #15171c;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --ground: #0f1115;
+  --panel: #171a21;
+  --ink: #eceef2;
+  --muted: #a0a7b4;
+  --line: #2f3440;
+  --accent: #f2b441;
+  --on-accent: #15171c;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+body { margin: 0; background: var(--ground); color: var(--ink); font-family: var(--sans); font-size: 16px; line-height: 1.6; }
+.wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+h1, h2, h3 { font-family: var(--mono); margin: 0; text-wrap: balance; }
+h1 { font-size: clamp(1.7rem, 5vw, 2.6rem); line-height: 1.1; font-weight: 600; letter-spacing: -0.02em; }
+h2 { font-size: 1.25rem; font-weight: 600; }
+h3 { font-size: 1rem; font-weight: 600; }
+p { margin: 0; }
+a { color: var(--ink); text-decoration: underline; text-decoration-color: var(--muted); text-decoration-thickness: 1px; text-underline-offset: 3px; transition: text-decoration-color 120ms ease-out; }
+a:hover { text-decoration-color: var(--accent); text-decoration-thickness: 2px; }
+a:focus-visible, .btn:focus-visible, .scroll:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.k { font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.measure { max-width: 66ch; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* top bar */
+.top .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 6px 24px; padding-top: 14px; padding-bottom: 14px; font-family: var(--mono); font-size: 0.85rem; }
+.top a { text-decoration: none; padding: 6px 0; }
+.top nav { display: flex; flex-wrap: wrap; gap: 2px 20px; }
+.top nav a { color: var(--muted); }
+.top nav a:hover { color: var(--ink); }
+
+/* sheet header: the title block of the document */
+.sheet { border: 1px solid var(--ink); margin-top: 8px; }
+.sheet-main { display: grid; grid-template-columns: minmax(0, 1fr) 208px; }
+.sheet-id { padding: 28px; display: flex; flex-direction: column; gap: 14px; }
+.sheet-id .role { font-family: var(--mono); font-size: 1.05rem; }
+.sheet-id .lede { color: var(--ink); }
+.sheet-photo { border-left: 1px solid var(--ink); }
+.sheet-photo img { display: block; width: 100%; height: 100%; min-height: 176px; object-fit: cover; }
+.fields { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--ink); }
+.field { padding: 14px 16px; border-right: 1px solid var(--line); display: flex; flex-direction: column; gap: 4px; }
+.field:last-child { border-right: 0; }
+.field b { font-family: var(--mono); font-size: 1.6rem; line-height: 1.1; font-weight: 600; font-variant-numeric: tabular-nums; }
+.field span:last-child { font-size: 0.88rem; color: var(--muted); line-height: 1.35; }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 22px; padding: 14px 16px; border-top: 1px solid var(--ink); font-family: var(--mono); font-size: 0.9rem; }
+.btn { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; background: var(--accent); color: var(--on-accent); border: 1px solid var(--ink); text-decoration: none; font-weight: 600; transition: transform 80ms ease-out, box-shadow 80ms ease-out; box-shadow: 3px 3px 0 var(--ink); }
+.btn:hover { transform: translate(-1px, -1px); box-shadow: 4px 4px 0 var(--ink); }
+.btn:active { transform: translate(3px, 3px); box-shadow: 0 0 0 var(--ink); }
+
+/* sections */
+section { padding: 52px 0 0; }
+.head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 20px; border-bottom: 1px solid var(--ink); padding-bottom: 8px; margin-bottom: 18px; }
+.intro { color: var(--muted); margin-bottom: 18px; }
+
+/* port matrix */
+.scroll { position: relative; overflow-x: auto; border: 1px solid var(--ink); }
+table { border-collapse: collapse; width: 100%; }
+.matrix { min-width: 780px; font-size: 0.93rem; }
+.matrix th, .matrix td { padding: 9px 10px; text-align: center; border-bottom: 1px solid var(--line); border-right: 1px solid var(--line); }
+.matrix th:last-child, .matrix td:last-child { border-right: 0; }
+.matrix thead th { font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.06em; text-transform: uppercase; font-weight: 500; color: var(--muted); white-space: nowrap; background: var(--panel); border-bottom-color: var(--ink); }
+.matrix thead tr:first-child th { color: var(--ink); border-bottom-color: var(--line); }
+.matrix thead tr:first-child th[rowspan] { border-bottom-color: var(--ink); }
+.matrix .game { text-align: left; font-weight: 600; white-space: nowrap; }
+.matrix td.engine { font-family: var(--mono); font-size: 0.82rem; color: var(--muted); white-space: nowrap; }
+.matrix tr.group th { text-align: left; font-family: var(--mono); font-size: 0.82rem; font-weight: 600; background: var(--panel); border-top: 1px solid var(--ink); border-bottom-color: var(--ink); }
+.matrix tr.group th span { color: var(--muted); font-weight: 400; margin-left: 10px; }
+.matrix tbody tr:not(.group) { transition: background-color 100ms ease-out; }
+.matrix tbody tr:not(.group):hover { background: var(--panel); }
+.matrix tfoot th, .matrix tfoot td { font-family: var(--mono); font-size: 0.85rem; font-weight: 600; border-top: 1px solid var(--ink); border-bottom: 0; font-variant-numeric: tabular-nums; }
+.matrix tfoot th { text-align: left; font-weight: 500; color: var(--muted); font-size: 0.72rem; letter-spacing: 0.06em; text-transform: uppercase; }
+.on { display: inline-block; width: 13px; height: 13px; background: var(--accent); border: 1px solid var(--ink); vertical-align: middle; }
+.off { display: inline-block; width: 5px; height: 1px; background: var(--line); vertical-align: middle; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 22px; margin-top: 10px; font-size: 0.88rem; color: var(--muted); }
+.legend span { display: inline-flex; align-items: center; gap: 8px; }
+
+/* framework */
+.fw { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 28px; align-items: start; }
+.stack { display: flex; flex-direction: column; }
+.layer { border: 1px solid var(--ink); padding: 12px; display: flex; flex-direction: column; gap: 8px; }
+.layer.mine { background: var(--panel); border-width: 2px; }
+.cells { display: grid; gap: 6px; }
+.cells.c4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.cells.c6 { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.cell { border: 1px solid var(--line); padding: 8px 6px; font-family: var(--mono); font-size: 0.78rem; text-align: center; line-height: 1.3; background: var(--ground); }
+.pipe { width: 1px; height: 18px; background: var(--ink); margin-left: 28px; }
+dl.spec { margin: 0; display: grid; grid-template-columns: 9.5rem minmax(0, 1fr); }
+dl.spec dt, dl.spec dd { margin: 0; padding: 9px 0; border-bottom: 1px solid var(--line); }
+dl.spec dt { font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); padding-top: 12px; }
+.fw-text { display: flex; flex-direction: column; gap: 14px; }
+
+/* experience */
+.rows { display: flex; flex-direction: column; }
+.row { display: grid; grid-template-columns: 11rem minmax(0, 1fr); gap: 6px 28px; padding: 18px 0; border-bottom: 1px solid var(--line); }
+.row:first-child { padding-top: 4px; }
+.row .when { font-family: var(--mono); font-size: 0.82rem; color: var(--muted); display: flex; flex-direction: column; gap: 2px; padding-top: 3px; }
+.row .what { display: flex; flex-direction: column; gap: 6px; }
+.row .sub { color: var(--muted); }
+.row ul { margin: 4px 0 0; padding-left: 18px; display: flex; flex-direction: column; gap: 5px; max-width: 66ch; }
+dl.skills { margin: 26px 0 0; display: grid; grid-template-columns: 11rem minmax(0, 1fr); gap: 0 28px; }
+dl.skills dt, dl.skills dd { margin: 0; padding: 8px 0; border-bottom: 1px solid var(--line); }
+dl.skills dt { font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); padding-top: 11px; }
+
+/* jams */
+.jams { min-width: 640px; font-size: 0.95rem; }
+.jams th, .jams td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.jams thead th { font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.06em; text-transform: uppercase; font-weight: 500; color: var(--muted); background: var(--panel); border-bottom-color: var(--ink); }
+.jams tbody tr:last-child td, .jams tbody tr:last-child th { border-bottom: 0; }
+.jams tbody th { font-weight: 600; white-space: nowrap; }
+.jams td.result { font-family: var(--mono); font-size: 0.85rem; white-space: nowrap; }
+.note { margin-top: 10px; font-size: 0.9rem; color: var(--muted); }
+
+/* contact */
+.contact { display: flex; flex-direction: column; gap: 10px; }
+.mail { font-family: var(--mono); font-size: clamp(1.05rem, 3.6vw, 1.5rem); font-weight: 500; overflow-wrap: anywhere; }
+.links { display: flex; flex-wrap: wrap; gap: 6px 22px; font-family: var(--mono); font-size: 0.9rem; }
+footer { margin-top: 52px; border-top: 1px solid var(--ink); padding: 14px 0 36px; font-family: var(--mono); font-size: 0.78rem; color: var(--muted); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 20px; }
+
+@media (max-width: 760px) {
+  .sheet-main { grid-template-columns: minmax(0, 1fr) 96px; }
+  .sheet-id { padding: 18px; }
+  .sheet-photo { align-self: start; border-bottom: 1px solid var(--ink); }
+  .sheet-photo img { height: 96px; min-height: 0; }
+  .fields { grid-template-columns: 1fr; }
+  .field { border-right: 0; border-bottom: 1px solid var(--line); padding: 12px 18px; }
+  .field:last-child { border-bottom: 0; }
+  .fw { grid-template-columns: 1fr; }
+  .cells.c6 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .cells.c4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .row, dl.skills { grid-template-columns: 1fr; gap: 2px; }
+  dl.skills dt { border-bottom: 0; padding-bottom: 0; }
+  dl.spec { grid-template-columns: 1fr; }
+  dl.spec dt { border-bottom: 0; padding-bottom: 0; }
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a href="#top">hydofbl</a>
+    <nav aria-label="Sections">
+      <a href="#ports">Ports</a>
+      <a href="#framework">Framework</a>
+      <a href="#experience">Experience</a>
+      <a href="#jams">Game jams</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top" class="wrap">
+
+  <div class="sheet">
+    <div class="sheet-main">
+      <div class="sheet-id">
+        <span class="k">Unity game developer, İzmir</span>
+        <h1>Hidayet Furkan Birel</h1>
+        <p class="role">Lead Game Porting Developer at NAISU</p>
+        <p class="lede measure">I bring Unity games to PlayStation, Xbox and Nintendo Switch, and I built the porting framework the studio uses to do it.</p>
+      </div>
+      <div class="sheet-photo"><img src="profile.jpg" alt="Portrait of Hidayet Furkan Birel" width="176" height="176"></div>
+    </div>
+    <div class="fields">
+      <div class="field"><span class="k">Credited on</span><b>16</b><span>console titles</span></div>
+      <div class="field"><span class="k">Ported end to end</span><b>6</b><span>titles, devkit to release</span></div>
+      <div class="field"><span class="k">Framework in use on</span><b>12</b><span>projects</span></div>
+    </div>
+    <div class="actions">
+      <a class="btn" href="Hidayet-Furkan-Birel-CV.pdf">Download CV (PDF)</a>
+      <a href="https://www.linkedin.com/in/hidayetfurkanbirel/">LinkedIn</a>
+      <a href="https://github.com/Hydofbl">GitHub</a>
+      <a href="https://hydofbl.itch.io/">itch.io</a>
+    </div>
+  </div>
+
+  <section id="ports">
+    <div class="head"><h2>Console ports</h2><span class="k">16 titles, 6 platforms, since 2024</span></div>
+    <p class="intro measure">Every title here is a NAISU port I developed or led.</p>
+    <div class="scroll" role="region" aria-label="Port matrix" tabindex="0">
+      <table class="matrix">
+        <thead>
+          <tr>
+            <th class="game" rowspan="2" scope="col">Game</th>
+            <th colspan="2" scope="colgroup">PlayStation</th>
+            <th colspan="3" scope="colgroup">Xbox</th>
+            <th scope="colgroup">Nintendo</th>
+            <th rowspan="2" scope="col">Engine</th>
+          </tr>
+          <tr>
+            <th scope="col">PS5</th>
+            <th scope="col">PS4</th>
+            <th scope="col">Series X|S</th>
+            <th scope="col">One</th>
+            <th scope="col">PC</th>
+            <th scope="col">Switch</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="group"><th colspan="8" scope="colgroup">Ported by me<span>6 titles, developed end to end</span></th></tr>
+          <tr><th class="game" scope="row"><a href="https://store.playstation.com/en-us/concept/10017849">Supermarket Simulator</a></th><td><span class="on" aria-hidden="true"></span><span class="sr">Yes</span></td><td><span class="off" aria-hidden="true"></span><span class="sr">No</span></td><td><span class="on" aria-hidden="true"></span><span class="sr">Yes</span></td><td><span class="off" aria-hidden="true"></span><span class="sr">No</span></td><td><span class="on" aria-hidden="true"></span><span class="sr">Yes</span></td><td><span class="off" aria-hidden="true"></span><span class="sr">No</span></td><td class="engine">Unity</td></tr>
+          <tr><th class="game" scope="row"><a href="https://store.playstation.com/en-us/concept/10014101">Leila</a></th><td><span class="on" aria-hidden="true"></span><span class="sr">Yes</span></td><td><span class="on" aria-hidden="true"></span><span class="sr">Yes</span></td><td><span class="on" aria-hidden="true"></span><span class="sr">Yes</span></td><td><span class="on" aria-hidden="true"></span><span class="sr">Yes</span></td><td><span class="off" aria-hidden="true"></span><span class="sr">No</span></td><td><span class="on" aria-hidden="true"></span><span class="sr">Yes</span></td><td class="engine">Unity</td></tr>
+          <tr><th class="game" scope="row"><a href="https://store.playstation.com/en-us/product/UP7939-PPSA26773_00-0405207122404536">Soul Searching</a></th><td><span class="on" aria-hidden="true"></span><span class="sr">Yes</span></td><td><span class="on" aria-hidden="true"></span><span class="sr">Yes</span></td><td><span class="off" aria-hidden="true"></span><span class="sr">No</span></td><td><span class="on" aria-hidden="true"></span><span class="sr">Yes</span></td><td><span class="off" aria-hidden="true"></span><span class="sr">No</span></td><td><span class="on" aria-hidden="true"></span><span class="sr">Yes</span></td><td class="engine">Unity</td></tr>
+          <tr><th class="game" scope="row"><a href="https://store.playstation.com/en-us/product/UP7939-PPSA26765_00-0311045621724580">Volley Pals</a></th><td><span class="on" aria-hidden="true"></span><span class="sr">Yes</span></td><td><span class="on" aria-hidden="true"></span><span class="sr">Yes</span></td><td><span class="off" aria-hidden="true"></span><span class="sr">No</span></td><td><span class="off" aria-hidden="true"></span><span class="sr">No</span></td><td><span class="off" aria-hidden="true"></span><span class="sr">No</span></td><td><span class="off" aria-hidden="true"></span><span class="sr">No</span></td><td class="engine">Unity</td></tr>
+          <tr><th class="game" scope="row"><a href="https://store.playstation.com/en-us/concept/10011310">Anomaly Agent</a></th><td><span class="on" aria-hidden="true"></span><span class="sr">Yes</span></td><td><span class="on" aria-hidden="true"></span><span class="sr">Yes</span></td><td><span class="off" aria-hidden="true"></span><span class="sr">No</span></td><td><span class="off" aria-hidden="true"></span><span class="sr">No</span></td><td><span class="off" aria-hidden="true"></span><span class="sr">No</span></td><td><span class="off" aria-hidden="true"></span><span class="sr">No</span></td><td class="engine">Unity</td></tr>
+          <tr><th class="game" scope="row"><a href="https://store.playstation.com/en-us/concept/10005592">Mokoko X</a></th><td><span class="on" aria-hidden="true"></span><span class="sr">Yes</span></td><td><span class="on" aria-hidden="true"></span><span class="sr">Yes</span></td><td><span class="off" aria-hidden="true"></span><span class="sr">No</span></td><td><span class="off" aria-hidden="true"></span><span class="sr">No</span></td><td><span class="off" aria-hidden="true"></span><span class="sr">No</span></td><td><span class="off" aria-hidden="true"></span><span class="sr">No</span></td><td class="engine">Unity</td></tr>
+          <tr class="group"><th colspan="8" scope="colgroup">Led, with code contributions<span>5 titles</span></th></tr>
+          <tr><th class="game" scope="row">Mashina</th><td><span class="on" aria-hidden="true"></span><span class="sr">Yes</span></td><td><span class="off" aria-hidden="true"></span><span class="sr">No</span></td><td><span class="on" aria-hidden="true"></span><span class="sr">Yes</span></td><td><span class="off" aria-hidden="true"></span><span class="sr">No</span></td><td><span class="off" aria-hidden="true"></span><span class="sr">No</span></td><td><span class="off" aria-hidden="true"></span><span class="sr">No</span></td><td class="engine">Unity</td></tr>
+          <tr><th class="game" scope="row">Judero</th><td><span class="on" aria-hidden="true"></span><span class="sr">Yes</span></td><td><span class="off" aria-hidden="true"></span><span class="sr">No</span></td><td><span class="on" aria-hidden="true"></span><span class="sr">Yes</span></td><td><span class="off" aria-hidden="true"></span><span class="sr">No</span></td><td><span class="off" aria-hidden="true"></span><span class="sr">No</span></td><td><span class="on" aria-hidden="true"></span><span class="sr">Yes</span></td><td class="engine">Unity</td></tr>
+          <tr><th class="game" scope="row">Rogue Loops</th><td><span class="on" aria-hidden="true"></span><span class="sr">Yes</span></td><td><span class="on" aria-hidden="true"></span><span class="sr">Yes</span></td><td><span class="on" aria-hidden="true"></span><span class="sr">Yes</span></td><td><span class="on" aria-hidden="true"></span><span class="sr">Yes</span></td><td><span class="off" aria-hidden="true"></span><span class="sr">No</span></td><td><span class="off" aria-hidden="true"></span><span class="sr">No</span></td><td class="engine">Unity</td></tr>
+          <tr><th class="game" scope="row">Night Swarm</th><td><span class="on" aria-hidden="true"></span><span class="sr">Yes</span></td><td><span class="off" aria-hidden="true"></span><span class="sr">No</span></td><td><span class="on" aria-hidden="true"></span><span class="sr">Yes</span></td><td><span class="on" aria-hidden="true"></span><span class="sr">Yes</span></td><td><span class="off" aria-hidden="true"></span><span class="sr">No</span></td><td><span class="on" aria-hidden="true"></span><span class="sr">Yes</span></td><td class="engine">Unity</td></tr>
+          <tr><th class="game" scope="row">BOMBANANA!</th><td><span class="on" aria-hidden="true"></span><span class="sr">Yes</span></td><td><span class="off" aria-hidden="true"></span><span class="sr">No</span></td><td><span class="on" aria-hidden="true"></span><span class="sr">Yes</span></td><td><span class="off" aria-hidden="true"></span><span class="sr">No</span></td><td><span class="off" aria-hidden="true"></span><span class="sr">No</span></td><td><span class="off" aria-hidden="true"></span><span class="sr">No</span></td><td class="engine">Unity</td></tr>
+          <tr class="group"><th colspan="8" scope="colgroup">Led<span>5 titles</span></th></tr>
+          <tr><th class="game" scope="row">Hacked: The Streamer</th><td><span class="on" aria-hidden="true"></span><span class="sr">Yes</span></td><td><span class="off" aria-hidden="true"></span><span class="sr">No</span></td><td><span class="on" aria-hidden="true"></span><span class="sr">Yes</span></td><td><span class="off" aria-hidden="true"></span><span class="sr">No</span></td><td><span class="on" aria-hidden="true"></span><span class="sr">Yes</span></td><td><span class="off" aria-hidden="true"></span><span class="sr">No</span></td><td class="engine">Unity</td></tr>
+          <tr><th class="game" scope="row">Love: Fall in Death</th><td><span class="on" aria-hidden="true"></span><span class="sr">Yes</span></td><td><span class="off" aria-hidden="true"></span><span class="sr">No</span></td><td><span class="on" aria-hidden="true"></span><span class="sr">Yes</span></td><td><span class="off" aria-hidden="true"></span><span class="sr">No</span></td><td><span class="off" aria-hidden="true"></span><span class="sr">No</span></td><td><span class="off" aria-hidden="true"></span><span class="sr">No</span></td><td class="engine">Unity</td></tr>
+          <tr><th class="game" scope="row">Bring It</th><td><span class="on" aria-hidden="true"></span><span class="sr">Yes</span></td><td><span class="off" aria-hidden="true"></span><span class="sr">No</span></td><td><span class="on" aria-hidden="true"></span><span class="sr">Yes</span></td><td><span class="off" aria-hidden="true"></span><span class="sr">No</span></td><td><span class="off" aria-hidden="true"></span><span class="sr">No</span></td><td><span class="off" aria-hidden="true"></span><span class="sr">No</span></td><td class="engine">Unity</td></tr>
+          <tr><th class="game" scope="row">Once Alive</th><td><span class="on" aria-hidden="true"></span><span class="sr">Yes</span></td><td><span class="off" aria-hidden="true"></span><span class="sr">No</span></td><td><span class="on" aria-hidden="true"></span><span class="sr">Yes</span></td><td><span class="off" aria-hidden="true"></span><span class="sr">No</span></td><td><span class="on" aria-hidden="true"></span><span class="sr">Yes</span></td><td><span class="off" aria-hidden="true"></span><span class="sr">No</span></td><td class="engine">Unreal Engine</td></tr>
+          <tr><th class="game" scope="row">Carry The Glass</th><td><span class="on" aria-hidden="true"></span><span class="sr">Yes</span></td><td><span class="off" aria-hidden="true"></span><span class="sr">No</span></td><td><span class="on" aria-hidden="true"></span><span class="sr">Yes</span></td><td><span class="off" aria-hidden="true"></span><span class="sr">No</span></td><td><span class="on" aria-hidden="true"></span><span class="sr">Yes</span></td><td><span class="off" aria-hidden="true"></span><span class="sr">No</span></td><td class="engine">Unreal Engine</td></tr>
+        </tbody>
+        <tfoot>
+          <tr><th scope="row">Titles per platform</th><td>16</td><td>6</td><td>12</td><td>4</td><td>4</td><td>4</td><td></td></tr>
+        </tfoot>
+      </table>
+    </div>
+    <div class="legend">
+      <span><span class="on" aria-hidden="true"></span>ported to this platform</span>
+      <span>Underlined titles open their PlayStation Store page.</span>
+    </div>
+  </section>
+
+  <section id="framework">
+    <div class="head"><h2>The porting framework</h2><span class="k">Proprietary to NAISU, no public code</span></div>
+    <p class="intro measure">Each console has its own SDK for saves, achievements, user accounts and store entitlements. Without a shared layer, that integration is rebuilt for every game and every platform. I designed and built the layer in the middle.</p>
+    <div class="fw">
+      <div class="stack" role="img" aria-label="Diagram: a game project calls one porting framework API with four services, which sits on six platform backends.">
+        <div class="layer"><span class="k">Game project</span><div class="cells"><div class="cell">Unity game code</div></div></div>
+        <div class="pipe"></div>
+        <div class="layer mine">
+          <span class="k">Porting framework, one API</span>
+          <div class="cells c4">
+            <div class="cell">Save data</div>
+            <div class="cell">Achievements and trophies</div>
+            <div class="cell">User accounts</div>
+            <div class="cell">DLC entitlements</div>
+          </div>
+        </div>
+        <div class="pipe"></div>
+        <div class="layer">
+          <span class="k">Platform backends</span>
+          <div class="cells c6">
+            <div class="cell">PS5</div>
+            <div class="cell">PS4</div>
+            <div class="cell">Xbox Series X|S</div>
+            <div class="cell">Xbox One</div>
+            <div class="cell">Xbox PC (GDK)</div>
+            <div class="cell">Switch</div>
+          </div>
+        </div>
+      </div>
+      <div class="fw-text">
+        <dl class="spec">
+          <dt>Delivered as</dt><dd>A Unity package added to each game project</dd>
+          <dt>Adoption</dt><dd>12 projects</dd>
+          <dt>Effect</dt><dd>1 to 2 months less platform integration per port, on average</dd>
+          <dt>Status</dt><dd>Maintained and extended as new projects come in</dd>
+          <dt>Public demo</dt><dd><a href="https://github.com/Hydofbl/Unity-Package-Manager-Example">Unity-Package-Manager-Example</a>, the packaging approach only</dd>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section id="experience">
+    <div class="head"><h2>Experience</h2><a class="k" href="Hidayet-Furkan-Birel-CV.pdf">Same content as the PDF CV</a></div>
+    <div class="rows">
+      <div class="row">
+        <div class="when"><span>Feb 2024 to present</span><span>İzmir, hybrid</span></div>
+        <div class="what">
+          <h3>NAISU</h3>
+          <p class="sub">Lead Game Porting Developer since Feb 2026. Game Porting Developer, Feb 2024 to Feb 2026.</p>
+          <ul>
+            <li>Designed and built the studio's Unity porting framework and rolled it out on 12 projects.</li>
+            <li>Ported six console titles end to end, from first devkit build through Sony, Microsoft and Nintendo certification to release.</li>
+            <li>Porting lead on 11 titles since Supermarket Simulator, including two Unreal Engine projects.</li>
+            <li>Kept console branches in sync with games still in active PC development.</li>
+            <li>Wrote the studio's porting protocol.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="row">
+        <div class="when"><span>Feb 2022 to Sep 2023</span><span>İzmir</span></div>
+        <div class="what">
+          <h3>Badge R. Studios</h3>
+          <p class="sub">Lead Game Developer</p>
+          <ul>
+            <li>Led development of Unity PC prototypes in an independent team, including a multiplayer party game and a shop simulator.</li>
+            <li>Wrote gameplay systems and coordinated the team's tasks.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="row">
+        <div class="when"><span>Jul 2023 to Aug 2023</span><span>İzmir</span></div>
+        <div class="what">
+          <h3>Rune Games</h3>
+          <p class="sub">Intern</p>
+          <ul>
+            <li>Built sample HTTP and TCP servers to evaluate networking options, and developed gameplay systems in Unity.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="row">
+        <div class="when"><span>2018 to 2025</span><span>İzmir</span></div>
+        <div class="what">
+          <h3>Dokuz Eylül University</h3>
+          <p class="sub">B.Sc. Computer Engineering</p>
+          <ul>
+            <li>Vice Chairman and founding member of the Project and Game Development Community, 2022 to 2024.</li>
+            <li>Game Coordinator at IEEE DEU Student Branch, 2021 to 2022.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <dl class="skills">
+      <dt>Engines, languages</dt><dd>Unity, C#. Working knowledge of Unreal Engine, C++, Java and Python.</dd>
+      <dt>Console platforms</dt><dd>PlayStation 5, PlayStation 4, Xbox Series X|S, Xbox One, Xbox PC (Microsoft GDK), Nintendo Switch.</dd>
+      <dt>Game development</dt><dd>Gameplay and systems programming, framework and tools design, performance profiling and optimisation.</dd>
+      <dt>Porting</dt><dd>Platform services, certification (TRC, XR, Lotcheck), input and UI adaptation.</dd>
+      <dt>Tools</dt><dd>Git (GitHub, Bitbucket), Fork, Visual Studio, Trello, Unity Profiler. Basic Blender, Aseprite and Photoshop.</dd>
+      <dt>Spoken languages</dt><dd>Turkish (native), English (B2).</dd>
+    </dl>
+  </section>
+
+  <section id="jams">
+    <div class="head"><h2>Game jams</h2><span class="k">Before NAISU</span></div>
+    <p class="intro measure">Small games made at short jams with small teams. All four are playable on <a href="https://hydofbl.itch.io/">itch.io</a>.</p>
+    <div class="scroll" role="region" aria-label="Game jam entries" tabindex="0">
+      <table class="jams">
+        <thead>
+          <tr><th scope="col">Game</th><th scope="col">What it is</th><th scope="col">Jam</th><th scope="col">Result</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row"><a href="https://github.com/Hydofbl/Daydream">Daydream</a></th><td>2D platformer with multiple endings</td><td>Harmonia Games &amp; Infinia Game Jam, 2023</td><td class="result">3rd place</td></tr>
+          <tr><th scope="row"><a href="https://github.com/Hydofbl/Tower-Synth">Tower Synth</a></th><td>Rhythm tower defence</td><td>OYGEM Game Hackathon 3, 2022</td><td class="result">3rd place</td></tr>
+          <tr><th scope="row"><a href="https://github.com/Hydofbl/Solitarius">Solitarius</a></th><td>First-person puzzle game</td><td>Parma Game Jam</td><td class="result">2nd place</td></tr>
+          <tr><th scope="row"><a href="https://github.com/Hydofbl/Box-Knight">Box Knight</a></th><td>Platformer on the theme "inside the box"</td><td>Beikoz Jam</td><td class="result">Entry</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">Also 1st place at Kuleİzmir Game Hackathon (2021) and 3rd place at CODEU Coding Competition (2021).</p>
+  </section>
+
+  <section id="contact">
+    <div class="head"><h2>Contact</h2><span class="k">İzmir, Türkiye</span></div>
+    <div class="contact">
+      <a class="mail" href="mailto:hidayetfurkanbirel@gmail.com">hidayetfurkanbirel@gmail.com</a>
+      <div class="links">
+        <a href="https://www.linkedin.com/in/hidayetfurkanbirel/">LinkedIn</a>
+        <a href="https://github.com/Hydofbl">GitHub</a>
+        <a href="https://hydofbl.itch.io/">itch.io</a>
+        <a href="Hidayet-Furkan-Birel-CV.pdf">CV (PDF)</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <span>Hidayet Furkan Birel</span>
+    <span>Last updated December 2026</span>
+  </footer>
+
+</main>
+
+</body>
+</html>
